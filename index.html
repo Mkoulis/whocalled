@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhoCalled - Check Unknown Numbers Instantly</title>
+  <meta name="description" content="Check spam score, provider, country and community reports for any phone number." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">WhoCalled</a>
+      <nav class="top-nav">
+        <a href="/top-spam.html">Top Spam Numbers</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell home-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Community-powered caller lookup</span>
+        <h1>Find out who called you before you call back.</h1>
+        <p class="hero-text">Search any number to see spam score, country, provider and real community reports in seconds.</p>
+
+        <div class="hero-search card">
+          <label for="phoneInput" class="input-label">Enter a phone number</label>
+          <div class="search-row">
+            <input id="phoneInput" type="tel" inputmode="tel" autocomplete="off" placeholder="e.g. 07911123456 or +447911123456" />
+            <button id="lookupBtn" class="btn btn-primary">Check Number</button>
+          </div>
+          <p class="microcopy">No app download. Search instantly from your browser.</p>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-pill">Fast lookup</div>
+          <div class="trust-pill">Spam scoring</div>
+          <div class="trust-pill">Community reports</div>
+        </div>
+      </div>
+
+      <div class="hero-side card feature-card">
+        <div class="feature-stat">
+          <span class="feature-number">Live</span>
+          <span class="feature-label">Lookup + report flow</span>
+        </div>
+        <ul class="feature-list">
+          <li>Spam score based on reports</li>
+          <li>Carrier and country detection</li>
+          <li>Related numbers for deeper checking</li>
+          <li>Built for SEO growth and monetisation</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="resultSection" class="result-wrap hidden">
+      <div class="result-grid">
+        <div class="card result-card">
+          <div class="result-head">
+            <div>
+              <p class="result-kicker">Lookup result</p>
+              <h2 id="resultTitle">Results</h2>
+            </div>
+            <span class="verified-badge">Verified by community data</span>
+          </div>
+
+          <div class="score-band">
+            <div class="score-left">
+              <span class="score-label">Spam score</span>
+              <span id="spamScore" class="score-value">0%</span>
+            </div>
+            <div class="score-bar">
+              <div id="scoreFill" class="score-fill"></div>
+            </div>
+          </div>
+
+          <div class="facts-grid">
+            <div class="fact-box">
+              <span class="fact-label">Country</span>
+              <span id="country" class="fact-value">-</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label">Provider</span>
+              <span id="provider" class="fact-value">-</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label">Reports</span>
+              <span id="reports" class="fact-value">0</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label">Risk level</span>
+              <span id="riskLevel" class="fact-value">Low</span>
+            </div>
+          </div>
+
+          <div class="alert-box">
+            <strong>Heads up:</strong> <span id="statusText">Search a number to see the current community signal.</span>
+          </div>
+
+          <div class="cta-stack">
+            <button id="reportBtn" class="btn btn-danger" onclick="reportSpam()">Report as Spam</button>
+            <a id="affiliateLink" class="btn btn-secondary" href="#" target="_blank" rel="nofollow noopener noreferrer">Get full caller report</a>
+          </div>
+
+          <div class="seo-copy">
+            <h3>What this means</h3>
+            <p id="dynamicText">Search a number to load its current risk summary and community signal.</p>
+          </div>
+        </div>
+
+        <aside class="side-stack">
+          <div class="card money-card">
+            <p class="money-badge">High intent action</p>
+            <h3>Need more than the basics?</h3>
+            <p>Use the full report link for deeper caller details and risk context.</p>
+            <a id="moneyLink" class="text-link" href="#" target="_blank" rel="nofollow noopener noreferrer">Open full caller report</a>
+          </div>
+
+          <div class="card">
+            <h3>Related numbers</h3>
+            <ul id="related" class="link-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="card">
+        <h3>Recent searches</h3>
+        <ul id="recent" class="link-list muted-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>How spam score works</h3>
+        <p>The score increases as community reports rise. It is a fast signal, not a legal determination.</p>
+      </div>
+
+      <div class="card">
+        <h3>Why people use WhoCalled</h3>
+        <p>Check unknown numbers, avoid scam callbacks, and spot repeat nuisance callers faster.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© <span id="year"></span> WhoCalled. Informational use only.</p>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
